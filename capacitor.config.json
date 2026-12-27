@@ -1,0 +1,9 @@
+{
+  "appId": "com.lishi.history8a",
+  "appName": "八上历史手账",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#f3ebda"
+  }
+}

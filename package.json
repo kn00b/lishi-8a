@@ -1,0 +1,16 @@
+{
+  "name": "lishi-8a-archive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "2024审定版《中国历史》八年级上册 · 递进翻页与间隔重复学习手账（Capacitor iOS 套壳）",
+  "scripts": {
+    "stage": "node -e \"const fs=require('fs'),p=require('path');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www',{recursive:true});for(const f of ['index.html','styles.css','data.js','app.js','manifest.json','sw.js','assets']){if(fs.existsSync(f))fs.cpSync(f,p.join('www',f),{recursive:true});}console.log('Staged www/');\""
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}

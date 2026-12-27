@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>八上历史手账 · 递进式记忆复习</title>
+
+  <!-- iOS / PWA Native App Meta -->
+  <meta name="theme-color" content="#f3ebda" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#f3ebda" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="八上历史" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div class="shell">
+    <!-- Minimalist Archive Header -->
+    <header class="topbar">
+      <button class="brand" id="btn-home" aria-label="返回今日首页">
+        <span class="seal">史</span>
+        <span class="brand-name">八上历史手账</span>
+      </button>
+
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-btn active" data-view="today">今日</button>
+        <button class="nav-btn" data-view="lesson">翻页课</button>
+        <button class="nav-btn" data-view="practice">辨析</button>
+        <button class="nav-btn" data-view="science">方法</button>
+      </nav>
+    </header>
+
+    <!-- Single-Focus Centered Stage -->
+    <main class="stage" id="stage" aria-live="polite"></main>
+
+    <!-- Subtle Keyboard Hint Footer -->
+    <footer class="footbar">
+      <span class="foot-hint" id="foot-hint">支持键盘 ← / → 翻页 · 空格键揭晓答案</span>
+      <button class="foot-link" id="btn-reset">重置进度</button>
+    </footer>
+  </div>
+
+  <!-- Quiet Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Register offline Service Worker only over http(s) (safe for file:// double-click & Capacitor WKWebView)
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
